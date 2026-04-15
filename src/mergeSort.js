@@ -1,31 +1,13 @@
-const mergeSort = (arr, index1 = 0, index2 = 0) => {
-    const length = arr.length;
+const merge = (mergedArr1, mergedArr2, index1 = 0, index2 = 0, mergedArr = []) => {
+    for (let i = 0; i < mergedArr1.length + mergedArr2.length; i++) {
 
-    if (!Array.isArray(arr)) {
-        return undefined;
-    }
-
-    if (length <= 1) {
-        return arr;
-    }
-
-    let arr1 = [];
-    let arr2 = [];
-
-    let mergedArr = [];
-
-    if (length % 2 == 0) {
-        arr1.push(...arr.slice(0, (arr.length / 2)));
-        arr2.push(...arr.slice((arr.length / 2), arr.length));
-    } else {
-        arr1.push(...arr.slice(0, ((arr.length + 1) / 2)));
-        arr2.push(...arr.slice(((arr.length - 1) / 2) + 1, arr.length));
-    }
-
-    let mergedArr1 = mergeSort(arr1);
-    let mergedArr2 = mergeSort(arr2);
-
-    for (let i = 0; i < arr.length; i++) {
+        if (index1 >= mergedArr1.length) {
+            mergedArr.push(...mergedArr2.slice(index2, mergedArr2.length))
+            break;
+        } else if (index2 >= mergedArr2.length) {
+            mergedArr.push(...mergedArr1.slice(index1, mergedArr1.length))
+            break;
+        }
         
         if (mergedArr2[index2] > mergedArr1[index1]) {
             mergedArr.push(mergedArr1[index1]);
@@ -36,17 +18,28 @@ const mergeSort = (arr, index1 = 0, index2 = 0) => {
             index2++;
             continue;
         }
-
-        if (!mergedArr1[index1]) {
-            mergedArr.push(...mergedArr2.slice(index2, mergedArr2.length))
-            break;
-        } else if (!mergedArr2[index2]) {
-            mergedArr.push(...mergedArr1.slice(index1, mergedArr1.length))
-            break;
-        }
     }
 
     return mergedArr;
+}
+
+const mergeSort = (arr) => {
+
+    if (!Array.isArray(arr)) {
+        return undefined;
+    }
+
+    const length = arr.length;
+
+    if (length <= 1) {
+        return arr;
+    }
+
+    const mid = Math.floor(arr.length / 2);
+    const arr1 = arr.slice(0, mid);
+    const arr2 = arr.slice(mid);
+
+    return merge(mergeSort(arr1), mergeSort(arr2));
 
 }
 
